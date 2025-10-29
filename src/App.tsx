@@ -24,6 +24,13 @@ function App() {
     useEffect(() => {
         if (selectedDeviceId) {
             fetchDeviceData(selectedDeviceId);
+
+            // Poll for device-specific data every 10 seconds
+            const interval = setInterval(() => {
+                fetchDeviceData(selectedDeviceId);
+            }, 10000);
+
+            return () => clearInterval(interval);
         }
     }, [selectedDeviceId]);
 
